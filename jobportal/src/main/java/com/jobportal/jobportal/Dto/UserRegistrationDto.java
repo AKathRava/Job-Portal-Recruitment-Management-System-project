@@ -1,0 +1,43 @@
+package com.jobportal.jobportal.Dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public class UserRegistrationDto {
+
+    @NotBlank(message = "Name is required")
+    private String name;
+
+    @NotBlank(message = "email is required")
+    @Email(message = "Enter a Valid Email")
+    private String email;
+
+    @NotBlank(message = "Enter the password")
+    @Size(min = 8, max = 12,message = "Password must contain at least 8 characters")
+    private String password;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+}
