@@ -72,4 +72,27 @@ public class GlobalExceptionHandler {
         return new ResponseEntity(response,HttpStatus.UNAUTHORIZED);  //401 UNAUTHORIZED means the request does not have valid authentication credentials.
     }
 
+    @ExceptionHandler(JobNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleJobNotFound(
+            JobNotFoundException ex) {
+
+        ApiResponse<Void> response =
+                new ApiResponse<>( ex.getMessage(),false, null);
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(response);
+    }
+
+    @ExceptionHandler(JobAccessDeniedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleJobAccessDenied(
+            JobAccessDeniedException ex) {
+
+        ApiResponse<Void> response =
+                new ApiResponse<>(ex.getMessage(),false, null);
+
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(response);
+    }
 }
